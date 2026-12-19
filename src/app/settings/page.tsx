@@ -3,13 +3,13 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Shell } from "@/components/shell";
 import { gmailRedirectUri } from "@/lib/gmail";
-import { loadGeminiSettings, saveGeminiSettings, subscribeGemini } from "@/lib/gemini-settings";
+import { loadOpenRouterSettings, saveOpenRouterSettings, subscribeOpenRouter } from "@/lib/openrouter-settings";
 import { loadGmailSettings, saveGmailSettings, subscribeGmail } from "@/lib/gmail-settings";
 import { lock } from "@/lib/lock";
 import { importData, updateData, usePlanner, exportData } from "@/lib/store";
 
 const EMPTY_GMAIL = { clientId: "", label: "School", batchSize: 25 };
-const EMPTY_GEMINI = { apiKey: "", model: "gemini-4-hydrogen" };
+const EMPTY_OPENROUTER = { apiKey: "", model: "openrouter/free" };
 
 const GRADES = ["K", "1", "2", "3", "4", "5", "6", "7", "8"];
 
@@ -20,7 +20,7 @@ function gradeLabel(grade: string) {
 export default function SettingsPage() {
   const data = usePlanner();
   const gmail = useSyncExternalStore(subscribeGmail, loadGmailSettings, () => EMPTY_GMAIL);
-  const gemini = useSyncExternalStore(subscribeGemini, loadGeminiSettings, () => EMPTY_GEMINI);
+  const openrouter = useSyncExternalStore(subscribeOpenRouter, loadOpenRouterSettings, () => EMPTY_OPENROUTER);
   const [notice, setNotice] = useState<string | null>(null);
   const [redirectUri, setRedirectUri] = useState("http://127.0.0.1:3000/");
   const [origin, setOrigin] = useState("http://127.0.0.1:3000");
@@ -95,38 +95,38 @@ export default function SettingsPage() {
         </form>
       </section>
       <section className="mt-6 rounded-2xl border border-line bg-card p-4">
-        <h2 className="font-serif text-2xl">Gemini</h2>
+        <h2 className="font-serif text-2xl">OpenRouter</h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Check mail sends each School email to Gemini from this browser. The key stays in this browser. Anyone who can open this page on this device can use it.
+          Check mail sends each School email to OpenRouter from this browser. The key stays in this browser. Anyone who can open this page on this device can use it.
         </p>
         <form
-          key={`${gemini.apiKey}:${gemini.model}`}
+          key={`${openrouter.apiKey}:${openrouter.model}`}
           className="mt-4 flex flex-col gap-3"
           action={(formData) => {
-            saveGeminiSettings({
+            saveOpenRouterSettings({
               apiKey: String(formData.get("apiKey") ?? ""),
-              model: String(formData.get("model") ?? "gemini-4-hydrogen"),
+              model: String(formData.get("model") ?? "openrouter/free"),
             });
-            setNotice("Gemini settings saved.");
+            setNotice("OpenRouter settings saved.");
           }}
         >
           <label className="text-sm font-semibold" htmlFor="apiKey">
-            Gemini API key
+            OpenRouter API key
           </label>
           <input
             id="apiKey"
             name="apiKey"
             type="password"
-            defaultValue={gemini.apiKey}
+            defaultValue={openrouter.apiKey}
             autoComplete="off"
             className="h-11 rounded-xl border border-line bg-paper px-3 text-sm"
           />
           <label className="text-sm font-semibold" htmlFor="model">
             Model
           </label>
-          <input id="model" name="model" defaultValue={gemini.model} className="h-11 rounded-xl border border-line bg-paper px-3 text-sm" />
+          <input id="model" name="model" defaultValue={openrouter.model} className="h-11 rounded-xl border border-line bg-paper px-3 text-sm" />
           <button type="submit" className="h-11 rounded-full bg-accent text-sm font-semibold text-on-accent">
-            Save Gemini
+            Save OpenRouter
           </button>
         </form>
       </section>

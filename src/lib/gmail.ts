@@ -1,5 +1,5 @@
-import { draftsFromGemini, parseSchoolEmail } from "@/lib/gemini/parse";
-import { loadGeminiSettings } from "@/lib/gemini-settings";
+import { draftsFromParsedEmail, parseSchoolEmail } from "@/lib/openrouter/parse";
+import { loadOpenRouterSettings } from "@/lib/openrouter-settings";
 import { loadGmailSettings } from "@/lib/gmail-settings";
 import { toPlainText } from "@/lib/plain";
 import { ingestMail, loadData } from "@/lib/store";
@@ -165,8 +165,8 @@ export async function checkLabeledMail(
   labelName: string,
   onProgress?: (done: number, total: number) => void,
 ) {
-  const gemini = loadGeminiSettings();
-  if (!gemini.apiKey) throw new Error("Add a Gemini API key in Settings before checking mail.");
+  const openrouter = loadOpenRouterSettings();
+  if (!openrouter.apiKey) throw new Error("Add an OpenRouter API key in Settings before checking mail.");
   const token = await requestGmailToken(clientId);
   const labels = await gmailGet<{ labels?: { id?: string; name?: string }[] }>(token, "labels");
   const label = labels.labels?.find((entry) => entry.name?.toLowerCase() === labelName.toLowerCase());
@@ -235,10 +235,10 @@ export async function checkLabeledMail(
     };
     const parsed = await parseSchoolEmail(
       `Subject: ${mail.subject}\nFrom: ${mail.from}\nDate: ${mail.sentOn ?? ""}\n\n${mail.body}`,
-      gemini.apiKey,
-      gemini.model,
+      openrouter.apiKey,
+      openrouter.model,
     );
-    const result = ingestMail(id, mail, id, draftsFromGemini(parsed));
+    const result = ingestMail(id, mail, id, draftsFromParsedEmail(parsed));
     added += result.added;
     discarded += result.discarded;
   }

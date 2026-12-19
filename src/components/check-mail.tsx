@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { checkLabeledMail, clearPendingGmailCheck, hasPendingGmailCheck, takeGmailRedirect } from "@/lib/gmail";
-import { loadGeminiSettings, subscribeGemini } from "@/lib/gemini-settings";
+import { loadOpenRouterSettings, subscribeOpenRouter } from "@/lib/openrouter-settings";
 import {
   clampBatchSize,
   loadGmailSettings,
@@ -14,7 +14,7 @@ import {
 } from "@/lib/gmail-settings";
 
 const EMPTY = { clientId: "", label: "School", batchSize: 25 };
-const EMPTY_GEMINI = { apiKey: "", model: "gemini-4-hydrogen" };
+const EMPTY_OPENROUTER = { apiKey: "", model: "openrouter/free" };
 
 let resumedRedirect = false;
 
@@ -22,7 +22,7 @@ export function CheckMail() {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const settings = useSyncExternalStore(subscribeGmail, loadGmailSettings, () => EMPTY);
-  const gemini = useSyncExternalStore(subscribeGemini, loadGeminiSettings, () => EMPTY_GEMINI);
+  const openrouter = useSyncExternalStore(subscribeOpenRouter, loadOpenRouterSettings, () => EMPTY_OPENROUTER);
 
   async function check() {
     const current = loadGmailSettings();
@@ -73,10 +73,10 @@ export function CheckMail() {
     saveGmailSettings({ ...loadGmailSettings(), batchSize: clampBatchSize(next) });
   }
 
-  if (!settings.clientId || !gemini.apiKey) {
+  if (!settings.clientId || !openrouter.apiKey) {
     return (
       <Link href="/settings/" className="inline-flex h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-on-accent">
-        {settings.clientId ? "Add Gemini key" : "Connect Gmail"}
+        {settings.clientId ? "Add OpenRouter key" : "Connect Gmail"}
       </Link>
     );
   }

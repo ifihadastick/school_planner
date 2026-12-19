@@ -5,14 +5,16 @@ const grade = z.enum(["7", "4", "K"]);
 
 const itemSchema = z.object({
   category,
-  action_required: z.boolean(),
+  action_required: z.boolean().optional(),
   summary: z.string().min(1),
-  due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
-  entities: z.object({
-    grades: z.array(grade),
-    people: z.array(z.string()),
-    actions: z.array(z.string()),
-  }),
+  due_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional().default(null),
+  entities: z
+    .object({
+      grades: z.array(grade).default([]),
+      people: z.array(z.string()).default([]),
+      actions: z.array(z.string()).default([]),
+    })
+    .default({ grades: [], people: [], actions: [] }),
 });
 
 export const parsedEmailSchema = z.object({
