@@ -1,5 +1,6 @@
 import { draftsFromGemini, parseSchoolEmail } from "@/lib/gemini/parse";
 import { loadGeminiSettings } from "@/lib/gemini-settings";
+import { loadGmailSettings } from "@/lib/gmail-settings";
 import { toPlainText } from "@/lib/plain";
 import { ingestMail, loadData } from "@/lib/store";
 
@@ -173,13 +174,40 @@ export async function checkLabeledMail(
     throw new Error(`Create a Gmail label named ${labelName}, then filter school mail onto it.`);
   }
 
-  const listed = await gmailGet<{ messages?: { id?: string }[] }>(
-    token,
-    `messages?labelIds=${encodeURIComponent(label.id)}&maxResults=25&q=${encodeURIComponent("newer_than:21d")}`,
-  );
-  const ids = (listed.messages ?? []).map((message) => message.id).filter((id): id is string => Boolean(id));
+  const batchSize = loadGmailSettings().batchSize;
   const seen = new Set(loadData().seen);
-  const pending = ids.filter((id) => !seen.has(id));
+  const pending: string[] = [];
+  let skipped = 0;
+  let pageToken = "";
+  let more = false;
+
+  do {
+    const query = new URLSearchParams({
+      labelIds: label.id,
+      maxResults: "100",
+      q: "newer_than:21d",
+    });
+    if (pageToken) query.set("pageToken", pageToken);
+    const listed = await gmailGet<{ messages?: { id?: string }[]; nextPageToken?: string }>(
+      token,
+      `messages?${query.toString()}`,
+    );
+    const ids = (listed.messages ?? []).map((message) => message.id).filter((id): id is string => Boolean(id));
+    for (const [index, id] of ids.entries()) {
+      if (seen.has(id)) {
+        skipped += 1;
+        continue;
+      }
+      pending.push(id);
+      if (pending.length >= batchSize) {
+        const restUnseen = ids.slice(index + 1).some((later) => !seen.has(later));
+        more = restUnseen || Boolean(listed.nextPageToken);
+        break;
+      }
+    }
+    pageToken = pending.length >= batchSize ? "" : (listed.nextPageToken ?? "");
+  } while (pageToken);
+
   let added = 0;
   let discarded = 0;
 
@@ -219,7 +247,8 @@ export async function checkLabeledMail(
   return {
     added,
     discarded,
-    skipped: ids.length - pending.length,
-    scanned: ids.length,
+    skipped,
+    scanned: pending.length,
+    more,
   };
 }

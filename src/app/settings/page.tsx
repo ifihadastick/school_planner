@@ -8,7 +8,7 @@ import { loadGmailSettings, saveGmailSettings, subscribeGmail } from "@/lib/gmai
 import { lock } from "@/lib/lock";
 import { importData, updateData, usePlanner, exportData } from "@/lib/store";
 
-const EMPTY_GMAIL = { clientId: "", label: "School" };
+const EMPTY_GMAIL = { clientId: "", label: "School", batchSize: 25 };
 const EMPTY_GEMINI = { apiKey: "", model: "gemini-4-hydrogen" };
 
 const GRADES = ["K", "1", "2", "3", "4", "5", "6", "7", "8"];
@@ -70,6 +70,7 @@ export default function SettingsPage() {
             saveGmailSettings({
               clientId: String(formData.get("clientId") ?? ""),
               label: String(formData.get("label") ?? "School"),
+              batchSize: gmail.batchSize,
             });
             setNotice("Gmail settings saved.");
           }}

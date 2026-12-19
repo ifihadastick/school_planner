@@ -41,7 +41,7 @@ export default function HomePage() {
 
   return (
     <Shell>
-      <header className="flex items-start justify-between gap-3">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm text-muted">{weekdayName()}</p>
           <h1 className="font-serif text-4xl">School Planner</h1>
@@ -49,7 +49,7 @@ export default function HomePage() {
         <CheckMail />
       </header>
       <p className="mt-4 text-sm leading-6 text-muted">
-        Check mail reads the School label in Gmail. Gemini in this browser sorts grade 7, grade 4, and kindergarten.
+        Check mail reads new School emails from the last 21 days, a few at a time. Gemini in this browser sorts grade 7, grade 4, and kindergarten.
       </p>
       <section className="mt-8">
         <h2 className="font-serif text-2xl">Needs you</h2>
