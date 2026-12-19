@@ -32,6 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local API keys
+google_ai_studio_api.txt
+client_secret_*.json
+*API.txt
 
 # vercel
 .vercel

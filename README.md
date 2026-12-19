@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# School Planner
 
-## Getting Started
+A private planner for school mail. It sorts homework, projects, events, deadlines, and the things a parent has to do for a 7th grader, a 4th grader, and a kindergartener. Other grades are filtered out.
 
-First, run the development server:
+Check mail reads a Gmail label, then Gemini in the browser sorts grade 7, grade 4, and kindergarten. Paste the Gemini key in Settings. It stays in that browser. The default model is `gemini-4-hydrogen`. `npm run test:gemini` checks the key in `google_ai_studio_api.txt`. The planner list stays in that browser. Download a backup from Settings to open the same list on a phone.
+
+## Run it on this Mac
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3000 and choose a passphrase. It is stored only in this browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publish it for free
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+GitHub Pages: push this folder to a repository named `school-planner`, then in the repo settings turn on Pages from GitHub Actions. The workflow in `.github/workflows/pages.yml` publishes the site.
 
-## Learn More
+Vercel hobby: import the repository and leave the framework as Next.js. Do not set `BASE_PATH`. The free tier is enough because the site is static.
 
-To learn more about Next.js, take a look at the following resources:
+## Read labeled mail
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In Gmail, make a label named School and a filter that applies it to school senders. In the app, Settings explains the one-time free Google client. Paste the Client ID and the Gemini API key. On that Google client, add the redirect URI shown in Settings, such as `http://127.0.0.1:3000/`. Check mail then reads that label and Gemini sorts grade 7, grade 4, and kindergarten. Other grades go to Filtered.
