@@ -23,9 +23,11 @@ export default function SettingsPage() {
   const gemini = useSyncExternalStore(subscribeGemini, loadGeminiSettings, () => EMPTY_GEMINI);
   const [notice, setNotice] = useState<string | null>(null);
   const [redirectUri, setRedirectUri] = useState("http://127.0.0.1:3000/");
+  const [origin, setOrigin] = useState("http://127.0.0.1:3000");
 
   useEffect(() => {
     setRedirectUri(gmailRedirectUri());
+    setOrigin(window.location.origin);
   }, []);
 
   return (
@@ -49,8 +51,8 @@ export default function SettingsPage() {
             and click Get started. Choose audience Personal. Name it School Planner.
           </li>
           <li>
-            Create a Web application client. Under Authorized JavaScript origins add http://127.0.0.1:3000. Under Authorized redirect URIs add{" "}
-            {redirectUri}. You do not need a client secret.
+            Create a Web application client. Under Authorized JavaScript origins add {origin}. Under Authorized redirect URIs add{" "}
+            {redirectUri}. Keep the local values too if you still open the planner on this Mac. You do not need a client secret.
           </li>
           <li>
             Enable the{" "}

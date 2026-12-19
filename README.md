@@ -15,7 +15,7 @@ Open http://127.0.0.1:3000 and choose a passphrase. It is stored only in this br
 
 ## Publish it for free
 
-GitHub Pages: push this folder to a repository named `school-planner`, then in the repo settings turn on Pages from GitHub Actions. The workflow in `.github/workflows/pages.yml` publishes the site.
+GitHub Pages: the repository is `school_planner`. The workflow in `.github/workflows/pages.yml` builds with `BASE_PATH=/school_planner` and publishes the site from `main`. The site URL is `https://ifihadastick.github.io/school_planner/`. Add that URL, with the trailing slash, as an authorized JavaScript origin and redirect URI on the Google OAuth client.
 
 Vercel hobby: import the repository and leave the framework as Next.js. Do not set `BASE_PATH`. The free tier is enough because the site is static.
 
