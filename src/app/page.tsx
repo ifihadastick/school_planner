@@ -49,7 +49,7 @@ export default function HomePage() {
         <CheckMail />
       </header>
       <p className="mt-4 text-sm leading-6 text-muted">
-        Check mail reads new School emails from the last 21 days, a few at a time. Gemini in this browser sorts grade 7, grade 4, and kindergarten.
+        Check mail reads new School emails from the last 21 days, a few at a time. OpenRouter in this browser sorts grade 7, grade 4, and kindergarten.
       </p>
       <section className="mt-8">
         <h2 className="font-serif text-2xl">Needs you</h2>

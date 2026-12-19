@@ -36,6 +36,7 @@ yarn-error.log*
 
 # local API keys
 google_ai_studio_api.txt
+openrouter_api.txt
 client_secret_*.json
 *API.txt
 

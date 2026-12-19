@@ -1,5 +1,3 @@
-export const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
-
 export const SCHOOL_MAIL_PROMPT = `You extract parent tasks from one school email.
 
 The family has three children: one in grade 7, one in grade 4, and one in kindergarten.
@@ -16,4 +14,5 @@ Rules:
 - A teacher describing what already happened in class, such as "I passed out" a paper, is not a parent action.
 - category is homework, project, event, deadline, remember, or ignore.
 - Use one item per distinct task. Do not repeat the same task in shorter pieces.
+- Every item must include entities.grades, entities.people, and entities.actions as arrays. Use an empty array when a list has no values.
 - If the email should be ignored, set keep to false and return an empty items list.`;

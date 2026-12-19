@@ -2,7 +2,7 @@
 
 A private planner for school mail. It sorts homework, projects, events, deadlines, and the things a parent has to do for a 7th grader, a 4th grader, and a kindergartener. Other grades are filtered out.
 
-Check mail reads a Gmail label, then Gemini in the browser sorts grade 7, grade 4, and kindergarten. Paste the Gemini key in Settings. It stays in that browser. The default model is `gemini-4-hydrogen`. `npm run test:gemini` checks the key in `google_ai_studio_api.txt`. The planner list stays in that browser. Download a backup from Settings to open the same list on a phone.
+Check mail reads a Gmail label, then OpenRouter in the browser sorts grade 7, grade 4, and kindergarten. Paste the OpenRouter key in Settings. It stays in that browser. The default model is `openrouter/free`. `npm run test:openrouter` checks the key in `openrouter_api.txt`. The planner list stays in that browser. Download a backup from Settings to open the same list on a phone.
 
 ## Run it on this Mac
 
@@ -21,4 +21,4 @@ Vercel hobby: import the repository and leave the framework as Next.js. Do not s
 
 ## Read labeled mail
 
-In Gmail, make a label named School and a filter that applies it to school senders. In the app, Settings explains the one-time free Google client. Paste the Client ID and the Gemini API key. On that Google client, add the redirect URI shown in Settings, such as `http://127.0.0.1:3000/`. Check mail then reads that label and Gemini sorts grade 7, grade 4, and kindergarten. Other grades go to Filtered.
+In Gmail, make a label named School and a filter that applies it to school senders. In the app, Settings explains the one-time free Google client. Paste the Client ID and the OpenRouter API key. On that Google client, add the redirect URI shown in Settings, such as `http://127.0.0.1:3000/`. Check mail then reads that label and OpenRouter sorts grade 7, grade 4, and kindergarten. Other grades go to Filtered.
