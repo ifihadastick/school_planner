@@ -2,6 +2,7 @@
 
 import { formatDay, todayISO } from "@/lib/dates";
 import { updateData, type Girl, type PlannerItem } from "@/lib/store";
+import { cardAnchor } from "@/lib/view";
 
 const SECTION_LABEL: Record<string, string> = {
   homework: "Homework",
@@ -37,7 +38,7 @@ export function ItemCard({ item, girls }: { item: PlannerItem; girls: Girl[] }) 
   }
 
   return (
-    <article className="rounded-2xl border border-line bg-card p-4 shadow-sm">
+    <article id={cardAnchor(item.id)} className="scroll-mt-6 rounded-2xl border border-line bg-card p-4 shadow-sm">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-semibold uppercase tracking-wide text-muted">
           {SECTION_LABEL[item.section] ?? "Note"}

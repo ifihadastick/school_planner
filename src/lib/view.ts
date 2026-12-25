@@ -17,6 +17,14 @@ export function activeItems(items: PlannerItem[]) {
   return openItems(items).filter((item) => !isSnoozed(item));
 }
 
+export function calendarItems(items: PlannerItem[]) {
+  return items.filter((item) => item.status !== "dismissed" && pinDates(item).length > 0);
+}
+
+export function cardAnchor(itemId: string) {
+  return `card-${itemId}`;
+}
+
 export function weekItems(items: PlannerItem[]) {
   const today = todayISO();
   const end = addDays(today, 6);

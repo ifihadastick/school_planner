@@ -93,6 +93,19 @@ function fingerprint(subject: string, from: string, body: string) {
   return hash.toString(16);
 }
 
+export function hasReadMail(seenId: string, gmailId: string | null = seenId) {
+  const data = loadData();
+  if (data.seen.includes(seenId)) return true;
+  return Boolean(gmailId && data.items.some((item) => item.gmailId === gmailId));
+}
+
+export function rememberReadMail(seenId: string) {
+  const data = loadData();
+  if (data.seen.includes(seenId)) return;
+  data.seen.push(seenId);
+  write(data);
+}
+
 export function ingestMail(
   seenId: string,
   mail: { subject: string; from: string; body: string; sentOn: string | null },
