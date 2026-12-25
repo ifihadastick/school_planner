@@ -2,7 +2,7 @@ import { draftsFromParsedEmail, parseSchoolEmail } from "@/lib/openrouter/parse"
 import { loadOpenRouterSettings } from "@/lib/openrouter-settings";
 import { loadGmailSettings } from "@/lib/gmail-settings";
 import { toPlainText } from "@/lib/plain";
-import { ingestMail, loadData } from "@/lib/store";
+import { hasReadMail, ingestMail, rememberReadMail } from "@/lib/store";
 
 const SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
 const TOKEN_KEY = "school-planner-gmail-token";
@@ -175,11 +175,16 @@ export async function checkLabeledMail(
   }
 
   const batchSize = loadGmailSettings().batchSize;
-  const seen = new Set(loadData().seen);
   const pending: string[] = [];
   let skipped = 0;
   let pageToken = "";
   let more = false;
+
+  function alreadyRead(id: string) {
+    if (!hasReadMail(id, id)) return false;
+    rememberReadMail(id);
+    return true;
+  }
 
   do {
     const query = new URLSearchParams({
@@ -194,13 +199,13 @@ export async function checkLabeledMail(
     );
     const ids = (listed.messages ?? []).map((message) => message.id).filter((id): id is string => Boolean(id));
     for (const [index, id] of ids.entries()) {
-      if (seen.has(id)) {
+      if (alreadyRead(id)) {
         skipped += 1;
         continue;
       }
       pending.push(id);
       if (pending.length >= batchSize) {
-        const restUnseen = ids.slice(index + 1).some((later) => !seen.has(later));
+        const restUnseen = ids.slice(index + 1).some((later) => !hasReadMail(later, later));
         more = restUnseen || Boolean(listed.nextPageToken);
         break;
       }
@@ -212,6 +217,10 @@ export async function checkLabeledMail(
   let discarded = 0;
 
   for (const [index, id] of pending.entries()) {
+    if (alreadyRead(id)) {
+      skipped += 1;
+      continue;
+    }
     onProgress?.(index + 1, pending.length);
     const message = await gmailGet<{ id?: string; internalDate?: string; payload?: GmailPart }>(
       token,
@@ -233,6 +242,10 @@ export async function checkLabeledMail(
       body: textFromPart(message.payload).slice(0, 8000),
       sentOn,
     };
+    if (alreadyRead(id)) {
+      skipped += 1;
+      continue;
+    }
     const parsed = await parseSchoolEmail(
       `Subject: ${mail.subject}\nFrom: ${mail.from}\nDate: ${mail.sentOn ?? ""}\n\n${mail.body}`,
       openrouter.apiKey,

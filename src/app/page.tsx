@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { CheckMail } from "@/components/check-mail";
 import { ItemCard } from "@/components/item-card";
 import { Shell } from "@/components/shell";
@@ -38,6 +39,15 @@ export default function HomePage() {
   };
   const quiet = needsYou.length === 0 && SECTIONS.every(([key]) => sections[key].length === 0);
   const snoozed = data.items.filter((item) => item.status === "open" && isSnoozed(item));
+
+  useEffect(() => {
+    const anchor = window.location.hash.replace(/^#/, "");
+    if (!anchor.startsWith("card-")) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [data.items]);
 
   return (
     <Shell>
